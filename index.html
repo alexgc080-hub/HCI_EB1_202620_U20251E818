@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Conecta</title>
+  <style>
+    :root { --bg: #F8FAFC; --white: #FFFFFF; --primary: #0F3D5E; --accent: #EA580C; --text: #0F172A; --muted: #475569; --border: #CBD5E1; --base-font: 16px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    html { font-size: var(--base-font); }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--primary); color: var(--white); padding: 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .logo span { background: var(--accent); padding: 0.15rem 0.55rem; border-radius: 6px; }
+    nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab-btn { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.25); padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); }
+    main { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .btn-cta { background: var(--accent); color: var(--white); border: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; font-size: 1rem; }
+    .btn-sec { background: var(--white); color: var(--primary); border: 1px solid var(--primary); padding: 0.5rem 0.9rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .grid-2col { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .badge { display: inline-block; background: #E0F2FE; color: var(--primary); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .ai-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 0.9rem 1rem; margin: 1rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .steps { display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap; }
+    .step { padding: 0.5rem 1rem; border-radius: 8px; background: #E2E8F0; font-weight: 600; }
+    .step.current { background: var(--primary); color: var(--white); }
+    .input-field { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-top: 0.4rem; }
+    .tech-layout { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; }
+    .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .spec-row { padding: 0.45rem 0; border-bottom: 1px solid #E2E8F0; font-size: 0.95rem; }
+    .status-msg { margin-top: 0.75rem; padding: 0.65rem; border-radius: 8px; background: #DCFCE7; color: #166534; font-weight: 600; display: none; }
+    @media (max-width: 820px) { .grid-2col, .tech-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><span>C</span> Marketplace Conecta</div>
+    <nav>
+      <button class="tab-btn active" onclick="showScreen('s1', this)">1. Compra Rápida</button>
+      <button class="tab-btn" onclick="showScreen('s2', this)">2. Asistente Guiado</button>
+      <button class="tab-btn" onclick="showScreen('s3', this)">3. Comparador Técnico</button>
+    </nav>
+  </header>
+  <main>
+    <section id="s1" class="screen active">
+      <div class="grid-2col">
+        <div>
+          <h1 style="color:var(--primary)">Audífonos inalámbricos para oficina</h1>
+          <p style="color:var(--muted)">Todos los productos muestran precio final con envío incluido.</p>
+          <div class="ai-box">
+            <div><strong>IA Activa:</strong> Audífonos con entrega hoy · Precio final incluido</div>
+            <button class="btn-sec" onclick="toggleAI('ai-s1-text', this)">Desactivar IA</button>
+            <p id="ai-s1-text" style="width:100%; font-size:0.9rem; color:var(--primary)">Sugerido por tiempo de entrega (hoy) y cero cargos ocultos.</p>
+          </div>
+          <div class="products">
+            <div class="card">
+              <span class="badge">Envío gratis incluido</span>
+              <h3 style="margin:0.6rem 0">SoundPro 300</h3>
+              <p style="color:var(--muted); font-size:0.9rem">Cancelación activa de ruido · 30h batería</p>
+              <p style="font-size:1.25rem; font-weight:700; margin:0.75rem 0; color:var(--primary)">Precio final: S/ 189.00</p>
+              <button class="btn-sec" style="width:100%" onclick="selectProd('SoundPro 300', '189.00')">Seleccionar</button>
+            </div>
+            <div class="card">
+              <span class="badge">Envío gratis incluido</span>
+              <h3 style="margin:0.6rem 0">Aira Lite Pro</h3>
+              <p style="color:var(--muted); font-size:0.9rem">Ultraligeros · Micrófono dual</p>
+              <p style="font-size:1.25rem; font-weight:700; margin:0.75rem 0; color:var(--primary)">Precio final: S/ 149.00</p>
+              <button class="btn-sec" style="width:100%" onclick="selectProd('Aira Lite Pro', '149.00')">Seleccionar</button>
+            </div>
+          </div>
+        </div>
+        <aside class="card">
+          <h2 style="color:var(--primary); margin-bottom:0.75rem">Confirmación rápida</h2>
+          <p><strong id="sel-name">SoundPro 300</strong> · 1 unidad</p>
+          <p style="font-size:0.9rem; color:var(--muted); margin:0.5rem 0">Entrega: Av. Javier Prado 1234 (Hoy 4:00 - 8:00 p. m.)</p>
+          <hr style="margin:0.75rem 0; border-color:var(--border)" />
+          <p>Envío: <strong>S/ 0.00 (Incluido)</strong></p>
+          <p style="font-size:1.3rem; font-weight:700; margin:0.5rem 0 1rem">Total: S/ <span id="sel-price">189.00</span></p>
+          <button class="btn-cta" id="pay-btn" onclick="confirmPay()">Confirmar y pagar</button>
+          <div class="status-msg" id="pay-ok">✓ Pago procesado con éxito. Confirmación enviada.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="s2" class="screen">
+      <div class="card" style="max-width:760px; margin:0 auto">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem">
+          <h1 style="color:var(--primary)">Compra paso a paso</h1>
+          <button class="btn-sec" onclick="toggleFontSize()">Texto grande (A+)</button>
+        </div>
+        <div class="steps">
+          <span class="step">1. Tus datos ✓</span>
+          <span class="step current">2. Dirección (Paso actual)</span>
+          <span class="step">3. Pago seguro</span>
+        </div>
+        <div class="ai-box">
+          <div>
+            <strong>Asistente de voz IA:</strong>
+            <p>«Hola Rosa, dime tu dirección o escríbela abajo. Yo te ayudo a revisarla.»</p>
+          </div>
+          <button class="btn-sec" onclick="simVoice()">🎤 Hablar con el asistente</button>
+        </div>
+        <label for="dir-input"><strong>Escribe o confirma tu dirección:</strong></label>
+        <input id="dir-input" class="input-field" type="text" placeholder="Ej. Av. Javier Prado 1234, San Isidro" />
+        <p style="font-size:0.9rem; color:var(--primary); margin:0.75rem 0">🔒 Tus datos personales están protegidos y nunca se comparten sin tu permiso.</p>
+        <button class="btn-cta" onclick="confirmAddress()">Confirmar dirección y continuar</button>
+        <div class="status-msg" id="dir-ok">✓ Dirección confirmada correctamente.</div>
+      </div>
+    </section>
+
+    <section id="s3" class="screen">
+      <div class="tech-layout">
+        <aside class="card">
+          <h2 style="color:var(--primary); margin-bottom:0.75rem">Filtros</h2>
+          <label style="display:block; margin-bottom:0.5rem"><input type="checkbox" checked /> Solo tiendas oficiales</label>
+          <label style="display:block; margin-bottom:0.5rem"><input type="checkbox" checked /> Garantía mínima 12 meses</label>
+          <label style="display:block; margin-bottom:0.5rem"><input type="checkbox" /> Envío inmediato</label>
+        </aside>
+        <div>
+          <h1 style="color:var(--primary)">Comparador técnico verificado</h1>
+          <div class="ai-box">
+            <div>
+              <strong>Resumen IA de 248 compras verificadas:</strong>
+              <p id="ai-s3-text">Pros: Batería real de 14h y garantía local. Contras: Cargador de 65W no incluido en caja.</p>
+            </div>
+            <button class="btn-sec" onclick="toggleAI('ai-s3-text', this)">Ocultar IA</button>
+          </div>
+          <div class="comp-grid">
+            <div class="card">
+              <span class="badge">Tienda Oficial Verificada</span>
+              <h3 style="margin:0.6rem 0; color:var(--primary)">Laptop Pro 14</h3>
+              <div class="spec-row"><strong>Precio final:</strong> S/ 3,299.00</div>
+              <div class="spec-row"><strong>Hardware:</strong> Core i7 · 16 GB RAM</div>
+              <div class="spec-row"><strong>Garantía:</strong> 24 meses · Devolución 30 días</div>
+              <div style="margin-top:1rem"><button class="btn-cta" onclick="chooseModel('Laptop Pro 14')">Elegir opción</button></div>
+            </div>
+            <div class="card">
+              <span class="badge">Tienda Oficial Verificada</span>
+              <h3 style="margin:0.6rem 0; color:var(--primary)">UltraBook X1</h3>
+              <div class="spec-row"><strong>Precio final:</strong> S/ 3,499.00</div>
+              <div class="spec-row"><strong>Hardware:</strong> Ryzen 7 · 16 GB RAM</div>
+              <div class="spec-row"><strong>Garantía:</strong> 12 meses · Devolución 30 días</div>
+              <div style="margin-top:1rem"><button class="btn-cta" onclick="chooseModel('UltraBook X1')">Elegir opción</button></div>
+            </div>
+          </div>
+          <div class="status-msg" id="tech-ok"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    function showScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function toggleAI(textId, btn) {
+      const el = document.getElementById(textId);
+      const hidden = el.style.display === 'none';
+      el.style.display = hidden ? 'block' : 'none';
+      btn.textContent = hidden ? 'Ocultar IA' : 'Mostrar IA';
+    }
+    function selectProd(name, price) {
+      document.getElementById('sel-name').textContent = name;
+      document.getElementById('sel-price').textContent = price;
+    }
+    function confirmPay() {
+      const btn = document.getElementById('pay-btn');
+      btn.disabled = true; btn.textContent = 'Procesando...';
+      setTimeout(() => { btn.textContent = 'Pago confirmado'; document.getElementById('pay-ok').style.display = 'block'; }, 500);
+    }
+    let big = false;
+    function toggleFontSize() {
+      big = !big;
+      document.documentElement.style.setProperty('--base-font', big ? '20px' : '16px');
+    }
+    function simVoice() { document.getElementById('dir-input').value = 'Av. Javier Prado Este 1234, San Isidro'; }
+    function confirmAddress() { document.getElementById('dir-ok').style.display = 'block'; }
+    function chooseModel(m) { const b = document.getElementById('tech-ok'); b.textContent = '✓ Elegiste: ' + m; b.style.display = 'block'; }
+  </script>
+</body>
+</html>
